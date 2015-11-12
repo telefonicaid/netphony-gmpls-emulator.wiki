@@ -110,3 +110,191 @@ ROADM:>
 
 ```
 
+## LSP creation
+
+We can create the LSPs for each connection. First, we check if there are some LSPs established.
+
+```
+tid@pops:~$ telnet tn3 6666
+Trying 192.168.1.3...
+Connected to tn3.
+Escape character is '^]'.
+******************************************************* ROADM CONSOLE USER INTERFACE ********************************************************
+
+ROADM Main Menu:
+
+	1) Configure ROADM (WSON)
+	2) Configure ROADM (Flexigrid)
+	3) Turn off the ROADM
+	4) LSPs Management NODE
+	5) Show Topology NODE
+
+Please, choose an option
+ROADM:>4
+
+Node Management Main Menu:
+
+Available commands:
+
+show LSPs
+set LSP
+teardown LSP
+help
+set traces on
+set traces off
+back
+
+print eros
+
+quit
+
+
+
+NODE:>show LSPs
+
+Node Management Main Menu:
+
+Available commands:
+
+show LSPs
+set LSP
+teardown LSP
+help
+set traces on
+set traces off
+back
+
+print eros
+
+quit
+
+```
+
+The show LSP command does not show any LSP. Now we run the "set LSP" command:
+
+```
+NODE:>set LSP
+
+You chose ADD LSP
+Insert the Destination Node ID Please: 192.168.1.1
+
+Insert the bandwidth Please: 10000
+
+Insert Bidirectionality Please (yes/no): yes
+
+LSP being established
+Node Management Main Menu:
+
+Available commands:
+
+show LSPs
+set LSP
+teardown LSP
+help
+set traces on
+set traces off
+back
+
+print eros
+
+quit
+
+NODE:>set LSP
+
+You chose ADD LSP
+Insert the Destination Node ID Please: 192.168.1.2
+
+Insert the bandwidth Please: 10000
+
+Insert Bidirectionality Please (yes/no): yes
+
+LSP being established
+Node Management Main Menu:
+
+Available commands:
+
+show LSPs
+set LSP
+teardown LSP
+help
+set traces on
+set traces off
+back
+
+
+print eros
+
+quit
+
+
+NODE:>show LSPs
+
+LSP id: 1  ---->  Source: /192.168.1.3 - Destination: /192.168.1.1
+LSP id: 2  ---->  Source: /192.168.1.3 - Destination: /192.168.1.2
+
+Node Management Main Menu:
+
+Available commands:
+
+show LSPs
+set LSP
+teardown LSP
+help
+set traces on
+set traces off
+back
+
+print eros
+
+quit
+
+NODE:>quit
+bye!
+Connection closed by foreign host.
+tid@pops:~$
+
+```
+
+To validate that the LSP has been created, we do a new telnet to tn1 or tn2.
+
+```
+tid@pops:~$ telnet tn1 6666
+Trying 192.168.1.1...
+Connected to tn1.
+Escape character is '^]'.
+******************************************************* ROADM CONSOLE USER  INTERFACE ********************************************************
+
+ROADM Main Menu:
+
+        1) Configure ROADM (WSON)
+        2) Configure ROADM (Flexigrid)
+        3) Turn off the ROADM
+        4) LSPs Management NODE
+        5) Show Topology NODE
+
+Please, choose an option
+ROADM:>4
+
+Node Management Main Menu:
+
+Available commands:
+
+show LSPs
+set LSP
+teardown LSP
+help
+set traces on
+set traces off
+back
+
+print eros
+
+quit
+
+NODE:>show LSPs
+
+LSP id: 1  ---->  Source: /192.168.1.3 - Destination: /192.168.1.1
+Node Management Main Menu:
+
+```
+
