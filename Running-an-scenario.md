@@ -5,7 +5,7 @@ In order to launch it and test the performance, the steps are the following:
 
 # Folder structure
 
-The VM contains in the home the following folders:
+The PCE VM contains in the home the following folders:
 * execution. This folder contains all script to run a scenario.
 * scenario. Each subfolder in this folder is a scenario. It should contain the xml file with the nodes configuration.
 
@@ -22,8 +22,12 @@ The folder execution contains a script called kill_emulation.sh and restart_emul
 
 # Errors validation /PCE configuration
 
-```
+The Triangle SSON scenario has the topology shown in the next figure:
+![Triangle SSON](https://cloud.githubusercontent.com/assets/4171978/11127697/d529e5a8-8975-11e5-875e-cfe0d0cb7a3d.png)
 
+It’s necessary to note that six links should appear on this screen because the connection used is a star topology.
+
+```
 telnet 192.168.1.200 6666
 PCE:>help
 Available commands:
@@ -57,3 +61,52 @@ bye!
 Connection closed by foreign host.
 
 ```
+
+## Node configuration
+
+We can check that each node has the correct neighbours.
+* tn1 will have the tn2 and tn3 neighbours.
+* tn2 will have the tn1 and tn3 neighbours.
+* tn3 will have the tn1 and tn2 neighbours.
+
+As an example you can log in to the tn1 and you should see the following messages:
+
+````
+tid@pops:~$ telnet tn1 6666
+Trying 192.168.1.1...
+Connected to tn1.
+Escape character is '^]'.
+******************************************************* ROADM CONSOLE           USER INTERFACE ********************************************************
+
+ROADM Main Menu:
+
+        1) Configure ROADM (WSON)
+        2) Configure ROADM (Flexigrid)
+        3) Turn off the ROADM
+        4) LSPs Management NODE
+        5) Show Topology NODE
+
+Please, choose an option
+ROADM:>5
+Nodes:
+        /192.168.1.1
+        /192.168.1.2
+        /192.168.1.3
+Intradomain Link list:
+        /192.168.1.1:2-->/192.168.1.3:1 NumFibers = 1 Bitmap: {0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000} Reserved: {0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}
+        /192.168.1.1:1-->/192.168.1.2:1 NumFibers = 1 Bitmap: {0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000} Reserved: {0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}
+Interdomain Link list:
+
+ROADM Main Menu:
+
+        1) Configure ROADM (WSON)
+        2) Configure ROADM (Flexigrid)
+        3) Turn off the ROADM
+        4) LSPs Management NODE
+        5) Show Topology NODE
+
+Please, choose an option
+ROADM:>
+
+```
+
