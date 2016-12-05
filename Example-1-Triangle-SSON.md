@@ -1,6 +1,7 @@
 This is an example of a 3 SSON Nodes network with a PCE.
 
-## Compilation
+## Compilation and install
+The following instructions allows you to compile and install all the software needed.
 The first step is to build a Domain PCE, see [netphony-pce](https://github.com/telefonicaid/netphony-pce):
 ```
 $> git clone https://github.com/telefonicaid/netphony-pce.git 
@@ -11,10 +12,38 @@ $> cd ..
 ```
 The next step step is to build the rocksaw library to use raw sockets
 ```
-$> git clone https://github.com/telefonicaid/netphony-pce.git 
+$> git clone https://github.com/telefonicaid/netphony-topology.git 
 $> cd netphony-topology
 $> cd src/main/jni
 ```
- 
-     
+# Set up your JAVA_HOME path. In Mac OSX:
+```
+$> export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_31.jdk/Contents/Home
+```
+Then, make
+```
+$> make
+```
+In Mac OSX, librocksaw.jnilib will be created. In linux, librocksaw.so will be created.
+Copy the file to a directory, for example, the target directory.
+For Mac OSX:
+```
+$> cp librocksaw.jnilib ../../../target
+$> cd ../../../../
+```
+For Linux:
+```
+$> cp librocksaw.so ../../../target
+$> cd ../../../../
+```
+The next step step is to build the Transport Node Emulator.
+```
+$> git clone https://github.com/telefonicaid/netphony-gmpls-emulator.git 
+$> cd netphony-gmpls-emulator
+$> mvn install
+$> mvn package -P generate-autojar
+```
+Now, all the code is ready.
+# Run 
+    
 ''' 
