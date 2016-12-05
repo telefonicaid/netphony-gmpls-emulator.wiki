@@ -14,6 +14,7 @@ The next step step is to build the rocksaw library to use raw sockets
 ```
 $> git clone https://github.com/telefonicaid/netphony-topology.git 
 $> cd netphony-topology
+$> mvn install
 $> cd src/main/jni
 ```
 # Set up your JAVA_HOME path. In Mac OSX:
@@ -28,12 +29,12 @@ In Mac OSX, librocksaw.jnilib will be created. In linux, librocksaw.so will be c
 Copy the file to a directory, for example, the target directory.
 For Mac OSX:
 ```
-$> cp librocksaw.jnilib ../../../target
+$> cp librocksaw.jnilib ../../../target/
 $> cd ../../../../
 ```
 For Linux:
 ```
-$> cp librocksaw.so ../../../target
+$> cp librocksaw.so ../../../target/
 $> cd ../../../../
 ```
 The next step step is to build the Transport Node Emulator.
@@ -45,5 +46,8 @@ $> mvn package -P generate-autojar
 ```
 Now, all the code is ready.
 # Run 
-    
-''' 
+First of all, run the PCE
+```
+$> cd target/example1_Triangle_SSON/PCE
+$> sudo java -Dlog4j.configurationFile=log4j2.xml -Djava.library.path=../../../../netphony-topology/target  -jar ../../../../netphony-pce/target/PCE-jar-with-dependencies.jar PCEServerConfiguration_SSON.xml
+```
