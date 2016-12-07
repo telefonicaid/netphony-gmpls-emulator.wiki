@@ -46,8 +46,14 @@ $> mvn package -P generate-autojar
 ```
 Now, all the code is ready.
 # Run 
-First of all, run the PCE
+First of all, configure the addresses of PCE and Node1. If you use the same machine to run everything, set aliases in the loopback interface.
+Then, run the PCE
 ```
 $> cd target/example1_Triangle_SSON/PCE
 $> sudo java -Dlog4j.configurationFile=log4j2.xml -Djava.library.path=../../../../netphony-topology/target  -jar ../../../../netphony-pce/target/PCE-jar-with-dependencies.jar PCEServerConfiguration_SSON.xml
+```
+Then, run one Node (Node1)
+```
+$> cd ../Node1
+$> sudo java -Dlog4j.configurationFile=log4j2.xml -Djava.library.path=../../../../../../EJEMPLO_NETPHONY/netphony-topology/target/ -jar ../../Emulator-jar-with-dependencies.jar defaultConfiguration.properties myNode.properties
 ```
