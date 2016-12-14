@@ -17,7 +17,10 @@ $> cd netphony-topology
 $> mvn install
 $> cd src/main/jni
 ```
-# Set up your JAVA_HOME path. In Mac OSX:
+- **Build "librocksaw" in Mac OSX:**
+
+Set up your JAVA_HOME path:
+
 ```
 $> export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_31.jdk/Contents/Home
 ```
@@ -32,7 +35,20 @@ For Mac OSX:
 $> cp librocksaw.jnilib ../../../target/
 $> cd ../../../../
 ```
-For Linux:
+- **Build "librocksaw" in Linux:**
+
+Set the JDK_HOME path using:
+
+```
+export JDK_HOME=/usr/lib/jvm/java-8-oracle/
+```
+Then, make:
+```
+make
+```
+
+The, librocksaw.so will be created.
+Copy the file to a directory, for example, the target directory.
 ```
 $> cp librocksaw.so ../../../target/
 $> cd ../../../../
